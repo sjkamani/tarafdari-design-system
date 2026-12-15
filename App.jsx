@@ -119,10 +119,97 @@ const editorialCSS = `
 .td-meta{font-size:13px;opacity:.78}
 @media(max-width:767px){.td-columns{grid-template-columns:100%}.td-preview{padding-inline:10px}.td-grid strong{padding:9px;font-size:13px}.td-nav{gap:14px}}
 @media(max-width:359px){.td-grid{grid-template-columns:100%}}
+
+#root>.td-nav{max-width:1224px;margin:12px auto;padding:16px;background:var(--surface);justify-content:center}
+#root>.td-nav a{color:var(--text)}
+.section-title{line-height:24px;font-weight:700}
+.live-main:not([data-page=live]){padding:0}
+.live-main .td-preview{max-width:1240px;padding:20px 8px 40px;--paper:var(--surface);--line:var(--border);--ink:var(--text);--accent:#ff8300}
+.td-columns>*{min-width:0}
+.td-feature{position:relative;overflow:hidden;border-radius:12px;background:#252931;color:white}
+.td-feature a img{height:500px;object-fit:cover;background:transparent}
+.td-feature a h1{position:absolute;bottom:0;right:0;left:0;padding:16px;margin:0;font:700 18px/28px IRANSansX,sans-serif;background:#000a;color:white}
+.td-feature>div{position:absolute;top:10px;left:12px;display:flex;direction:rtl}
+.td-feature>div button{margin:0;padding:6px;border:0;background:none}
+.td-feature>div button:before{content:"";display:block;width:8px;height:8px;border-radius:8px;background:#fff;box-shadow:0 0 4px #0006}
+.td-feature>div button[aria-pressed=true]:before{background:#ff8300}
+[data-page=news] .td-preview{padding-top:24px}
+[data-page=news] .td-columns{grid-template-columns:minmax(0,812px) minmax(260px,1fr)}
+[data-page=news] article{border:0}
+[data-page=news] article img{margin:26px 0 20px;border-radius:10px}
+[data-page=news] article h1{font-size:20px;line-height:28px;font-weight:700;margin:0}
+[data-page=news] .td-copy{padding-top:0}
+.td-preview.topic,[data-page=archive] .td-preview{padding-top:12px}
+.topic .td-columns,[data-page=archive] .td-columns{display:block}
+.topic aside,[data-page=archive] aside{display:none}
+.topic section.td-card,[data-page=archive] section.td-card{padding:0;border:0;background:none}
+.crumb{height:42px;font-size:14px}
+.topic h1{font-size:36px;font-weight:700;line-height:40px;margin:0 0 8px}
+.topic section>p{font-size:13px;height:41px}
+.topic section>button{margin:0 0 10px 8px;padding:3px 14px;line-height:26px}
+.topic .td-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.topic .td-row{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:16px;align-items:start}
+.topic .td-row img{width:160px;height:96px}
+.topic .td-row:first-child{grid-column:1/-1;padding:0;align-items:center;font-size:22px}
+.topic .td-row:first-child span{padding:24px}
+.topic .td-row:first-child img{width:384px;max-width:100%;height:288px;border-radius:0}
+.td-row small{color:var(--muted);font-size:12px}
+[data-page=archive] .td-preview{padding:20px 16px}
+[data-page=archive] h1{font-size:16px;font-weight:400;line-height:24px;margin:0 0 12px}
+[data-page=archive] .td-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;background:var(--surface);padding:4px 16px;border-radius:12px}
+[data-page=archive] .td-row{padding:12px 0;border:none;align-items:start;gap:8px;font-size:14px;line-height:20px}
+[data-page=archive] .td-row strong{font-weight:400}
+[data-page=archive] .td-row img{width:144px;height:96px}
+.td-cover{display:flex;flex-wrap:wrap;gap:18px;align-items:end;min-height:220px;padding:18px;background:linear-gradient(155deg,#303e54,#19222e);color:white;border-radius:12px}
+.td-cover strong{width:100%;font-size:24px}
+[data-page=music] .td-row img{width:140px;height:100px}
+[data-page=users] section>h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+[data-page=users] .td-row{flex-direction:column-reverse;align-items:start;font-size:18px}
+[data-page=users] .td-row img{width:100%;max-width:none;aspect-ratio:16/9}
+@media(max-width:767px){
+ .td-preview .td-columns{display:block}
+ .td-columns aside{margin-top:16px}
+ [data-page=home] .td-preview{padding-inline:12px}
+ .td-feature a h1{font-size:16px;line-height:24px}
+ [data-page=news] .td-preview{padding-top:53px}
+ .topic h1{font-size:24px;line-height:32px}
+ .topic section>button{margin-bottom:20px}
+ .topic .td-items,[data-page=archive] .td-items{grid-template-columns:1fr}
+ .topic .td-row img{width:112px;height:80px}
+ .topic .td-row:first-child{display:block;font-size:18px}
+ .topic .td-row:first-child img{width:100%;height:208px}
+ .topic .td-row:first-child span{display:block;padding:18px}
+ [data-page=archive] .td-preview{padding-inline:16px}
+ [data-page=archive] .td-items{padding-inline:8px}
+ [data-page=music] .td-row{display:block}
+ [data-page=music] .td-row img{width:100%;height:208px;max-width:none}
+ [data-page=music] section{padding:8px}
+ [data-page=users] .td-preview{padding-top:10px}
+}
+
+.td-stats{display:grid;gap:14px;margin:18px 0;padding:16px;background:var(--page);border-radius:12px}
+.td-cover{min-height:278px;gap:14px;font-size:14px}
+.td-cover strong{font-size:16px}
+[data-page=music] h1{font-size:18px;line-height:24px}
+[data-page=profile] h1{font-size:16px}
+[data-page=users] aside img{border-radius:8px}
+[data-page=users] aside h2{margin:0;font-size:16px}
+@media(min-width:1000px){
+ [data-page=users] .td-columns{grid-template-columns:1fr 300px}
+ [data-page=music] .td-cover{min-height:232px}
+}
+@media(min-width:768px) and (max-width:970px){
+ .topic .td-row img{width:112px;height:80px}
+ .topic .td-row:first-child img{width:42%}
+}
+@media(max-width:767px){
+ .td-cover{min-height:292px}
+ [data-page=users] aside{display:none}
+}
 `;
 
 
-const sections = {home:"خانه",news:"صفحه خبر",live:"نتایج زنده",archive:"آرشیو اخبار",team:"بارسلونا",player:"لامین یامال",users:"کاربران",profile:"پروفایل",video:"ویدیو",music:"موسیقی",search:"جست‌وجو",auth:"ورود"};
+const sections = {home:"خانه",news:"صفحه خبر",live:"نتایج زنده",archive:"آرشیو اخبار",team:"بارسلونا",player:"لامین یامال",users:"کاربران",profile:"پروفایل",video:"ویدئو",music:"موسیقی",search:"جست‌وجو",auth:"ورود"};
 // Public samples captured Dec 15, 2026. Media and full posts open on Tarafdari.
 const feeds = {
   "archive": [
@@ -326,41 +413,47 @@ const feeds = {
     }
   ],
   "music": [
-    {
-      "title": "دانلود آهنگ آرین هاشمی به نام چهل سالگی",
-      "url": "https://www.tarafdari.com/node/2737927",
-      "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/15/0a0a1d1c-0d14-4899-8ca0-d301534d8fa8.webp"
-    },
-    {
-      "title": "دانلود آهنگ زهیر علیزاده به نام بمب",
-      "url": "https://www.tarafdari.com/node/2737920",
-      "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/15/9899cf20-c33a-48fe-a2cd-3c96a0274c57.webp"
-    },
-    {
-      "title": "دانلود آهنگ فرزاد شادکام به نام چشمات",
-      "url": "https://www.tarafdari.com/node/2737846"
-    },
-    {
-      "title": "دانلود آهنگ محمود عاشورزاده به نام دلواپسی",
-      "url": "https://www.tarafdari.com/node/2737844"
-    },
-    {
-      "title": "دانلود آهنگ سعید رهنمافر به نام صبوری",
-      "url": "https://www.tarafdari.com/node/2737838"
-    },
-    {
-      "title": "دانلود آهنگ مهدی شمس به نام زندگی",
-      "url": "https://www.tarafdari.com/node/2737831"
-    },
-    {
-      "title": "دانلود آهنگ امیر دلان به نام شب آرزوها",
-      "url": "https://www.tarafdari.com/node/2737797"
-    },
-    {
-      "title": "دانلود آهنگ بنیامین بهادری به نام من دیوونه",
-      "url": "https://www.tarafdari.com/node/2737792"
-    }
-  ]
+  {
+    "url": "https://www.tarafdari.com/node/2737927",
+    "title": "دانلود آهنگ آرین هاشمی به نام چهل سالگی",
+    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/15/0a0a1d1c-0d14-4899-8ca0-d301534d8fa8.webp"
+  },
+  {
+    "url": "https://www.tarafdari.com/node/2737920",
+    "title": "دانلود آهنگ زهیر علیزاده به نام بمب",
+    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/15/9899cf20-c33a-48fe-a2cd-3c96a0274c57.webp"
+  },
+  {
+    "url": "https://www.tarafdari.com/node/2737846",
+    "title": "دانلود آهنگ فرزاد شادکام به نام چشمات",
+    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/76202f9f-d88c-4222-b6cc-3bd854ad0bfb.webp"
+  },
+  {
+    "url": "https://www.tarafdari.com/node/2737844",
+    "title": "دانلود آهنگ محمود عاشورزاده به نام دلواپسی",
+    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/25211158-e28e-485f-a2ed-89a38b4ec8ff.webp"
+  },
+  {
+    "url": "https://www.tarafdari.com/node/2737838",
+    "title": "دانلود آهنگ سعید رهنمافر به نام صبوری",
+    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/2e3676c0-cee6-42a1-9a03-451c3c747ab8.webp"
+  },
+  {
+    "url": "https://www.tarafdari.com/node/2737831",
+    "title": "دانلود آهنگ مهدی شمس به نام زندگی",
+    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/23bf30bd-08cc-4234-a988-6b8253fb6c6a.webp"
+  },
+  {
+    "url": "https://www.tarafdari.com/node/2737797",
+    "title": "دانلود آهنگ امیر دلان به نام شب آرزوها",
+    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/db4f9404-23a2-453b-89b8-86b9383e44e7.webp"
+  },
+  {
+    "url": "https://www.tarafdari.com/node/2737792",
+    "title": "دانلود آهنگ بنیامین بهادری به نام من دیوونه",
+    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/ee6552a8-9d52-450c-925e-83bf3c6b0350.webp"
+  }
+]
 };
 
 const normalize = s=>s.toLowerCase().replaceAll("ي","ی").replaceAll("ك","ک").replace(/[\s‌]+/g,"");
@@ -376,38 +469,85 @@ function AccessPreview(){
     <button onClick={()=>{setSignup(!signup);setDone(false)}}>{signup?"ورود":"ساخت حساب جدید"}</button>
   </section>
 }
+
+function usePreviewLinks(page) {
+  useEffect(()=>{
+    document.title=(sections[page]||sections.live)+" | طرفداری";
+    const links={"/":"home","/live":"live","/user-post":"users","/static/page/taxonomy/1201":"team","/static/page/taxonomy/1141":"video","/user/996948":"profile","/user/996948/music":"music"};
+    const root=document.getElementById("root");
+    const header=root.previousElementSibling, bottom=root.nextElementSibling.nextElementSibling;
+    const target=a=>a.textContent.trim()==="لامین یامال"?"player":links[a.pathname];
+    for(const a of bottom.querySelectorAll("a")){
+      const current=target(a)===(page||"live");
+      if(current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+      a.style.color=current?"#ff8300":"var(--text)";
+    }
+    function route(event){
+      const a=event.target.closest("a"), b=event.target.closest("button");
+      const next=b?.textContent.trim()==="آرشیو اخبار"?"archive":a&&target(a);
+      if(!next||event.ctrlKey||event.metaKey)return;
+      event.preventDefault();event.stopPropagation();
+      location.search="?page="+next;
+    }
+    const nodes=[header,bottom];
+    nodes.forEach(n=>n.addEventListener("click",route,true));
+    return ()=>nodes.forEach(n=>n.removeEventListener("click",route,true));
+  },[page]);
+}
+function imageFallback({currentTarget:img}){
+  img.onerror=null;
+  img.removeAttribute("src");
+  img.alt="";
+  img.style.background="linear-gradient(145deg,#293443,#14202d)";
+  img.style.border="none";
+}
+function Feature(){
+  const [index,setIndex]=useState(0);
+  const item=headlines[index];
+  return <div className="td-feature">
+    <a href={index===0?"?page=news":item.url}>
+      <img onError={imageFallback} src={item.image} alt=""/><h1>{item.title}</h1>
+    </a>
+    <div>{headlines.map((s,i)=><button key={s.url} aria-label={s.title} aria-pressed={i===index} onClick={()=>setIndex(i)}/>)}</div>
+  </div>
+}
 function Browse({page}){
   const [term,setTerm]=useState("");
   const [limit,setLimit]=useState(5);
   const [kind,setKind]=useState("همه");
   const [following,setFollowing]=useState(false);
   const profile=page==="profile";
+  const category=["team","player","video"].includes(page);
   const list=page==="search"?library:profile?feeds.music:feeds[page]||[];
   const items=list.filter(s=>normalize(s.title).includes(normalize(term)) &&
     (kind==="همه" || (kind==="ویدیو"?feeds.video.some(v=>v.url===s.url):kind==="موسیقی"?s.title.includes("آهنگ"):!s.title.includes("آهنگ")&&!feeds.video.some(v=>v.url===s.url))));
   const filters=page==="search"?["همه","مطالب","ویدیو","موسیقی"]:page==="player"?["همه","خبر","ویدیو"]:[];
-  return <div dir="rtl" className="td-preview">
-    <PreviewNav page={page}/>
+  return <div dir="rtl" className={"td-preview "+(category?"topic":"")}>
+    
     {page==="auth"?<AccessPreview/>:<div className="td-columns">
       <section className="td-card td-pad">
-        <a href="?page=home">صفحه اصلی</a> / {sections[page]}
-        <h1>{profile?"trackbaz":page==="archive"?"اخبار ورزشی":sections[page]}</h1>
+        {category&&<div className="crumb"><a href="?page=home">صفحه اصلی</a> / {sections[page]}</div>}
+        {(profile||page==="music")&&<div className="td-cover"><strong>trackbaz</strong><a href="?page=profile">پروفایل</a><a href="?page=music">موزیک</a><a href="?page=video">ویدیو</a><a href="?page=profile">آخرین مطالب</a></div>}
+        <h1>{profile?"عملکرد در طرفداری":page==="archive"?"اخبار ورزشی":sections[page]}</h1>
+        {page==="video"&&<p>دسته‌بندی</p>}
         {page==="team"&&<p>دسته‌بندی · <a href="?page=player">لامین یامال</a></p>}
         {page==="player"&&<p>برچسب · <a href="?page=team">بارسلونا</a></p>}
         {profile&&<><button aria-pressed={following} onClick={()=>setFollowing(!following)}>{following?"دنبال می‌کنید":"دنبال کردن"}</button>
-          <p>عملکرد در طرفداری · ۱۱٬۱۵۰ امتیاز · ۵٬۱۱۷ بازدید</p><h2>آخرین مطالب</h2></>}
-        {page==="music"&&<a href="?page=profile">موزیک‌های trackbaz</a>}
-        <input type="search" aria-label="جست‌وجو در مطالب" placeholder="جست‌وجو در مطالب…" value={term} onChange={e=>{setTerm(e.target.value);setLimit(5)}}/>
+          <p>۱۱٬۱۵۰ امتیاز · ۵٬۱۱۷ بازدید</p></>}
+
+        {page==="search"&&<input type="search" aria-label="جست‌وجو در مطالب" placeholder="جست‌وجو در مطالب…" value={term} onChange={e=>{setTerm(e.target.value);setLimit(5)}}/>}
         {filters.map(f=><button key={f} aria-pressed={kind===f} onClick={()=>{setKind(f);setLimit(5)}}>{f}</button>)}
-        <div aria-live="polite" className="td-meta">{items.length?items.length.toLocaleString("fa-IR")+" مطلب":"مطلبی در این نمونه پیدا نشد"}</div>
-        {items.slice(0,limit).map(s=><a className="td-row" key={s.url} href={s.url===headlines[0].url?"?page=news":s.url}>
-          {s.image?<img src={s.image} loading="lazy" alt=""/>:<span aria-hidden="true">♫</span>}
+        {profile&&<div className="td-stats"><p>عضویت از ۱۶ روز قبل</p><p>دنبال‌کنندگان ۰</p><p>دنبال‌شده‌ها ۰</p></div>}
+        {(page==="search"||!items.length)&&<div aria-live="polite" className="td-meta">{items.length?items.length.toLocaleString("fa-IR")+" مطلب":"مطلبی در این نمونه پیدا نشد"}</div>}
+        {profile&&<h2>آخرین مطالب</h2>}<div className="td-items">{items.slice(0,limit).map(s=><a className="td-row" key={s.url} href={s.url===headlines[0].url?"?page=news":s.url}>
+          {s.image?<img onError={imageFallback} src={s.image} loading="lazy" alt=""/>:<span aria-hidden="true">♫</span>}
           <span><strong>{s.title}</strong><small>{s.url===headlines[0].url?"مطالعه خبر":page==="video"?"▶ تماشا در طرفداری":s.title.includes("آهنگ")?"♫ شنیدن در طرفداری":"مشاهده در طرفداری"}</small></span>
-        </a>)}
+        </a>)}</div>
         {limit<items.length&&<button onClick={()=>setLimit(n=>n+5)}>نمایش بیشتر</button>}
       </section>
       <aside className="td-card td-pad td-list"><h2>{page==="video"?"اخبار ورزشی":"آخرین ویدیوها"}</h2>
-        {(page==="video"?feeds.archive:feeds.video).slice(0,4).map(s=><a key={s.url} href={s.url}>{s.title}</a>)}
+        {page==="users"&&<a href={feeds.video[0].url}><img onError={imageFallback} src={feeds.video[0].image} alt=""/>{feeds.video[0].title}</a>}
+        {(page==="video"?feeds.archive:page==="users"?feeds.video.slice(1):feeds.video).slice(0,4).map(s=><a key={s.url} href={s.url}>{s.title}</a>)}
         <a href={page==="video"?"?page=archive":"?page=video"}>مشاهده همه</a>
       </aside>
     </div>}
@@ -426,28 +566,25 @@ function EditorialPreview({page}) {
   const [lead, ...others] = headlines;
   const reading = page === "news";
   return <div dir="rtl" className="td-preview">
-    <PreviewNav page={page}/>
+    
     <div className="td-columns">
       {reading ? <article className="td-card">
         <div className="td-pad">
           <a href="?page=home">صفحه اصلی</a> / اخبار خارجی
-          <h1>{lead.title}</h1>
+          <img onError={imageFallback} src={lead.image} alt=""/><h1>{lead.title}</h1>
           <div className="td-meta">مصطفی پرتو · سه‌شنبه ۲۴ آذر ۱۴۰۵ · ۰۱:۵۲</div>
         </div>
-        <img src={lead.image} alt={lead.title}/>
+
         <div className="td-pad td-copy">
           {articleBlocks.map(([Tag,value],index)=>
             <Tag key={index}>{index === 0 ? <strong>{value}</strong> : value}</Tag>)}
           <a href={lead.url}>خبر اصلی و دیدگاه‌ها در طرفداری</a>
         </div>
       </article> : <section>
-        <div className="td-card"><a href="?page=news">
-          <img src={lead.image} alt=""/>
-          <div className="td-pad"><h1>{lead.title}</h1>{articleBlocks[0][1]}</div>
-        </a></div>
+        <Feature/>
         <div className="td-grid">{others.slice(0,4).map(s=>
           <a key={s.url} className="td-card" href={s.url}>
-            <img loading="lazy" src={s.image} alt=""/><strong>{s.title}</strong>
+            <img onError={imageFallback} loading="lazy" src={s.image} alt=""/><strong>{s.title}</strong>
           </a>)}</div>
       </section>}
       <aside className="td-card td-list td-pad"><h2>آخرین اخبار</h2>
@@ -595,12 +732,13 @@ export default function App() {
   }, [day, today, onlyLive, demo]);
   const retry = () => { setLoading(true); window.setTimeout(() => { setUpdated(new Date()); setLoading(false); }, 300); };
   const page = new URLSearchParams(location.search).get("page");
+  usePreviewLinks(page);
   return <>
     <style>{editorialCSS}</style>
-    <main className="live-main">
+    <main className="live-main" data-page={page||"live"}>
       {["home","news"].includes(page) ? <EditorialPreview page={page}/> : page !== "live" && Object.hasOwn(sections,page) ? <Browse page={page}/> : <>
       <div className="live-content">
-        <PreviewNav page="live"/>
+        
         <h1 className="section-title">نتایج زنده</h1>
         <div className="date-bar">
           <button className="icon-btn" onClick={() => navigate(shiftDay(day, -1), false)} aria-label="روز قبل"><Arrow direction="right" /></button>
@@ -630,6 +768,7 @@ export default function App() {
       </div>
       </>}
     </main>
+    <PreviewNav page={page||"live"}/>
   </>;
 }
 

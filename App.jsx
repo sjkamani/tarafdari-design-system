@@ -294,6 +294,81 @@ const editorialCSS = `
 .td-preview .chip-line button{flex:none;padding:7px 12px;line-height:20px;border-radius:99px;margin:0 0 4px;font-weight:500}
 .td-preview .chip-line button[aria-pressed=false]:not(:hover){background:var(--page);border-color:transparent}
 @media(max-width:767px){.topic .chip-line{margin-bottom:10px}}
+
+.front-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.front-layout>*{min-width:0}
+.front-layout>section:first-child{grid-column:span 2;min-height:656px;padding:4px}
+[data-page=home] .td-preview{padding:16px 8px}
+[data-page=home] .td-grid{margin-top:8px}
+[data-page=home] .td-grid img{height:74px}
+[data-page=home] .td-grid strong{line-height:20px;padding:4px;-webkit-line-clamp:2}
+.stream{background:var(--surface);border-radius:3px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.stream>h2{display:flex;align-items:center;justify-content:space-between;margin:0;padding:0 8px;color:white;background:#505f79;min-height:48px;font-size:16px;font-weight:400}
+.dark .stream>h2{background:#12161e}
+.stream select{font:inherit;font-size:13px;border:1px solid #ffffff88;border-radius:6px;padding:3px 8px;max-width:48%}
+.stream option{background:var(--surface);color:var(--text)}
+.stream-body{height:536px;overflow:auto;scrollbar-width:thin;padding-inline:8px;flex:auto}
+.stream-body>a{display:block;font-size:14px;line-height:22px;border-bottom:1px solid var(--border);padding:9px 0}
+.stream-foot{text-align:center;font-size:14px;padding:10px;height:48px}
+.stream-body>a:hover,.stream-foot:hover,.tagline a:hover{color:var(--accent)}
+.ad-space{display:grid;place-items:center;min-height:200px;background:var(--surface);border:1px dashed var(--border);font-size:12px;color:var(--muted)}
+.ad-space.tall{min-height:632px}
+.ad-space.inline-ad{min-height:527px}
+.ad-space.web{min-height:320px}
+.news-side{display:grid;gap:16px}
+.news-side>.stream:not(:last-child),.front-layout>.stream:last-child{min-height:641px}
+[data-page=news] .td-columns{gap:12px;grid-template-columns:minmax(0,812px) minmax(260px,400px)}
+[data-page=news] article.td-card{border-radius:0}
+.tagline{margin:12px 0;background:var(--surface);padding:12px 16px;min-height:92px;font-size:14px}
+.tagline>div{display:flex;gap:8px;overflow:auto;white-space:nowrap;margin-top:6px}
+.tagline a{padding:4px 12px;border-radius:16px;background:var(--page)}
+.discussion{margin-top:48px;scroll-margin-top:80px}
+.discussion form,.comment{padding:16px}
+.discussion textarea{width:100%;min-height:96px;border:1px solid var(--border);border-radius:10px;background:var(--page);padding:12px;resize:vertical}
+.discussion form div,.comment header{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.discussion form button{background:#c05800;color:white;margin:0}
+.discussion button:disabled{opacity:.55;cursor:default}
+.comment{border-top:1px solid var(--border);min-height:150px;overflow-wrap:anywhere}
+.comment p{font-size:15px;margin-block:12px;white-space:pre-wrap}
+.comment button{border:0;font-size:13px;color:var(--muted);padding:0;margin:0}
+@media(max-width:767px){
+.front-layout{display:flex;flex-direction:column}
+.front-layout>section:first-child{min-height:536px}
+.front-layout>.stream:nth-child(2){min-height:641px}
+.stream-body{flex:none}
+.stream-foot{margin-top:auto}
+.news-side{margin-top:16px}
+.ad-space.inline-ad{display:none}
+.tagline{min-height:88px;padding:10px}
+.comment{min-height:168px}
+}
+
+.byline,.author-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;line-height:20px;color:var(--muted)}
+.byline{margin:8px 0 16px}
+.author-row{height:40px}
+.news-lead{padding:16px;border:2px dashed #aeaeae;margin-top:24px;font-size:16px;line-height:24px;text-align:justify}
+.ad-space.in-story{height:90px;min-height:0;margin:16px 0 8px}
+[data-page=news] .td-copy>:is(p,p:first-child,h2,blockquote){margin:0}
+[data-page=news] .td-copy>p:first-child{font-size:15px;line-height:30px}
+[data-page=news] .td-copy>blockquote{padding:32px 32px 24px;border-right:10px solid #d0d0d0;background:#f7f7f7;line-height:32px}
+.dark [data-page=news] .td-copy>blockquote{background:var(--page);border-color:var(--border)}
+[data-page=news] .td-copy{padding-bottom:32px}
+.news-side .ad-space.web{min-height:1109px}
+@media(max-width:767px){
+ .byline{font-size:12px}
+ .comment{min-height:175px}
+ .news-side .ad-space.web{min-height:300px}
+}
+[data-page=news] .td-copy{padding-bottom:16px}
+[data-page=news] .td-copy:after{content:"";display:block;margin:32px 0;border-top:1px solid var(--border)}
+[data-page=news] .td-copy h2{font-size:28px;line-height:56px}
+@media(max-width:767px){
+ .byline{font-size:13px;line-height:20px;gap:12px}
+ .byline time{width:100%;order:3}
+ .author-row{height:80px;flex-direction:column;align-items:start;justify-content:space-around}
+ .in-story{display:none}
+ .discussion{margin-top:60px}
+}
 `;
 
 
@@ -754,38 +829,94 @@ function PreviewNav({page}) {
   </nav>;
 }
 
-function EditorialPreview({page}) {
-  const [lead, ...others] = headlines;
-  const reading = page === "news";
-  return <div dir="rtl" className="td-preview">
-    
-    <div className="td-columns">
-      {reading ? <article className="td-card">
-        <div className="td-pad">
-          <a href="?page=home">صفحه اصلی</a> / اخبار خارجی
-          <img onError={imageFallback} src={lead.image} alt=""/><h1>{lead.title}</h1>
-          <div className="td-meta">مصطفی پرتو · سه‌شنبه ۲۴ آذر ۱۴۰۵ · ۰۱:۵۲</div>
-        </div>
+const newsPanels=[["آخرین اخبار",[[2737936,"جرارد لوپز از اغراق بازیکنان رئال مادرید در برخوردها انتقاد کرد"],[2737935,"گری نویل: پرونده مالی منچسترسیتی حتماً روی بازیکنان اثر گذاشته است"],[2737934,"زائر امری در پی فتح جام بین‌قاره‌ای با پاری‌سن‌ژرمن: می‌خواهیم به تاریخ‌سازی ادامه دهیم"],[2737933,"بن‌بست مالکیت، مالاگا را با احتمال انحلال دوباره روبه‌رو کرده است"],[2737932,"فناوری تغییر رنگ برای کاربردهای ورزشی وارد مرحله تجاری‌سازی شد"],[2737931,"جایگاه اسپالتی در یوونتوس پس از شکست مقابل مونزا دوباره زیر سوال رفت"],[2737930,"اگر برونو فرناندز جدا شود، می‌خواهد با جام برود"],[2737929,"لئوتا پس از امتناع الگری از مصاحبه: احترام باید متقابل باشد"],[2737928,"۱۲ راننده ناامیدکننده فرمول یک ۲۰۲۶؛ پیاستری بزرگ‌ترین ناکام فصل"],[2737926,"ایران نایب‌قهرمان جام جهانی تکواندو شد"],[2737925,"داماش گیلان سرمربیگری پژمان جمشیدی را تکذیب کرد"],[2737924,"اسپالتی از بازی کم‌سرعت یوونتوس پس از باخت به مونزا انتقاد کرد"],[2737923,"جرارد از اشلوت خواست درباره دوران حضورش در لیورپول سکوت کند"],[2737922,"سولانکه پس از شکست تاتنهام مقابل هال: امشب، شب ما نبود"],[2737921,"ماتئوس: بایرن در میان تیم‌های آلمانی بیش از همه در خطر حذف از لیگ قهرمانان است"],[2737919,"محمد صلاح به انگلیس می‌رود"],[2737918,"فروش بلیت جام جهانی فوتبال زنان در برزیل از یک میلیون گذشت"],[2737917,"یوونتوس خواهان جذب اوستروولده؛ فنرباحچه منتظر پیشنهاد رسمی"],[2737916,"دزربی: به هال سیتی هدیه کریسمس دادیم!"],[2737915,"جیسون کاندی ماسک چهره مت اوهارا را برای جشن گل هال سیتی فرستاد"],[2737914,"درخواست مک‌کنی از یوونتوس پس از شکست مقابل مونزا: مسئولیت‌پذیر باشید"],[2737913,"AFC قهرمانی چهاردهم فوتسال ایران را از مهم‌ترین رویدادهای آسیا در ۲۰۲۶ دانست"],[2737912,"معرفی بهترین سایت های خرید اقساطی موبایل"],[2737906,"مواجهه جورجینا رودریگز با منتقد کریستیانو رونالدو در برنامه تلویزیونی"],[2737883,"پاسخ تند تباس به مورینیو: بارسلونا فوق‌العاده است، بقیه فقط حرف می‌زنند"]]],["اخبار خارجی",[[2737936,"جرارد لوپز از اغراق بازیکنان رئال مادرید در برخوردها انتقاد کرد"],[2737935,"گری نویل: پرونده مالی منچسترسیتی حتماً روی بازیکنان اثر گذاشته است"],[2737934,"زائر امری در پی فتح جام بین‌قاره‌ای با پاری‌سن‌ژرمن: می‌خواهیم به تاریخ‌سازی ادامه دهیم"],[2737933,"بن‌بست مالکیت، مالاگا را با احتمال انحلال دوباره روبه‌رو کرده است"],[2737932,"فناوری تغییر رنگ برای کاربردهای ورزشی وارد مرحله تجاری‌سازی شد"],[2737931,"جایگاه اسپالتی در یوونتوس پس از شکست مقابل مونزا دوباره زیر سوال رفت"],[2737930,"اگر برونو فرناندز جدا شود، می‌خواهد با جام برود"],[2737929,"لئوتا پس از امتناع الگری از مصاحبه: احترام باید متقابل باشد"],[2737928,"۱۲ راننده ناامیدکننده فرمول یک ۲۰۲۶؛ پیاستری بزرگ‌ترین ناکام فصل"],[2737924,"اسپالتی از بازی کم‌سرعت یوونتوس پس از باخت به مونزا انتقاد کرد"],[2737923,"جرارد از اشلوت خواست درباره دوران حضورش در لیورپول سکوت کند"],[2737921,"ماتئوس: بایرن در میان تیم‌های آلمانی بیش از همه در خطر حذف از لیگ قهرمانان است"],[2737919,"محمد صلاح به انگلیس می‌رود"],[2737918,"فروش بلیت جام جهانی فوتبال زنان در برزیل از یک میلیون گذشت"],[2737917,"یوونتوس خواهان جذب اوستروولده؛ فنرباحچه منتظر پیشنهاد رسمی"],[2737915,"جیسون کاندی ماسک چهره مت اوهارا را برای جشن گل هال سیتی فرستاد"],[2737906,"مواجهه جورجینا رودریگز با منتقد کریستیانو رونالدو در برنامه تلویزیونی"],[2737883,"پاسخ تند تباس به مورینیو: بارسلونا فوق‌العاده است، بقیه فقط حرف می‌زنند"],[2737881,"کری‌خوانی عجیب برای بارسلونا؛ حذف‌تان می‌کنیم!"],[2737880,"واکنش متفاوت وینیسیوس و امباپه به تصمیم غیرمنتظره ژوزه مورینیو"],[2737905,"مندس: یامال، کریستیانو رونالدوی نسل جدید است"],[2737904,"اورا: بازیکنان فعلی یونایتد حتی لیاقت ندارند کفش‌های نسل ما را تمیز کنند"],[2737903,"لاپورتا: بارسلونا باشگاهی محبوب است؛ این بازیکنان نماد هویت واقعی ما هستند"],[2737907,"یوونتوس ۱-۲ مونزا؛ بانوی پیر روحیه پیروزی را گم کرده است"],[2737908,"هال سیتی ۲-۰ تاتنهام؛ خروس‌های خسته شکار جدید ببرهای تازه‌نفس شدند"]]],["اخبار ایران",[[2737926,"ایران نایب‌قهرمان جام جهانی تکواندو شد"],[2737925,"داماش گیلان سرمربیگری پژمان جمشیدی را تکذیب کرد"],[2737913,"AFC قهرمانی چهاردهم فوتسال ایران را از مهم‌ترین رویدادهای آسیا در ۲۰۲۶ دانست"],[2737899,"حکم جنجال‌های فجر و تراکتور اعلام‌ شد"],[2737873,"اولین انتصاب اسبقیان در کمیته ملی پارالمپیک"],[2737872,"تغییر در باشگاه استقلال؛ زرندی جانشین واعظی شد"],[2737861,"جلسه مثبت استقلال و آلومینیوم؛ انتقال خلیفه و گودرزی هنوز قطعی نیست"],[2737860,"رحمتی: برد مقابل نفت گوارای بازیکنانم باشد"],[2737859,"پورموسوی: باید بپذیریم کیفیت برخی از بازیکنان ما در حد لیگ برتر نیست"],[2737829,"رنکینگ جهانی تنیس روی میز؛ نوشاد عالمیان صدرنشین ایرانی‌ها"],[2737826,"یک برد و یک باخت دختر اسنوکر باز ایران در مسابقات جهانی"],[2737825,"تاج پاداش نگرفت که بخواهد برگرداند؛ فدراسیون یک نهاد مستقل غیردولتی است"],[2737824,"لیگ برتر والیبال زنان | چهارمین برد استقلال تهران و شکست سپاهان"],[2737823,"واکنش باشگاه سپاهان به لیست مازاد نویدکیا"],[2737822,"اگر کشتی فرنگی را از المپیک حذف کنند حتی کشتی آزاد هم لطمه می‌خورد"],[2737818,"چالش‌های ساخت مستند از تیم ملی در جام جهانی"],[2737816,"واکنش فدراسیون فوتبال به نامه وزارت ورزش؛ اعلام زمان رسیدگی به پرونده پاداش‌های جام جهانی"],[2737815,"علی دادگر رئیس کمیته تخصصی فدراسیون جهانی تیراندازی شد"],[2737799,"۳ دلیل سپاهان برای نخواستن میزبانی دربی تهران"],[2737798,"کامبک گل‌گهر مقابل نفت در دیدار معوقه هفته یازدهم"],[2737779,"جهانبخش: از آن دسته بازیکنانی هستم که مرتب از سرمربی درخواست فرصت می‌کنند"],[2737766,"سپاهان همچنان خواهان جذب مدافع پرسپولیس"],[2737765,"محرومیت ۲ تا ۴ ساله سه ورزشکار به‌دلیل دوپینگ"],[2737758,"قاضی و رئیس تشک کشتی استقلال و بانک شهر دو ماه محروم شدند"],[2737754,"نوازی: استقلال اگر این روند را ادامه بدهد، بدون شک شانس اول قهرمانی است"]]],["منهای فوتبال",[[2737751,"احتمال حذف کشتی فرنگی از المپیک ۲۰۳۲"],[2736702,"بررسی روند قیمت طلا در آبان 1405؛ از اوج 26 میلیونی تا اصلاح 12 درصدی"],[2735623,"میزبان مرحله فینال لیگ برتر کشتی آزاد و فرنگی مشخص شد"],[2735617,"رنگرز: کشتی‌گیری که مسابقات کرواسی را از دست بدهد، از انتخابی تیم کنار گذاشته می‌شود"],[2735575,"دیدار آنتونی جاشوا با پدر ارلینگ هالند در آستانه مبارزه با فیوری"],[2735574,"میزبان فینال لیگ برتر کشتی امروز مشخص می‌شود"],[2735569,"انقلاب در تقویم والیبال جهان؛ جام باشگاه‌ها دو ساله می‌شود؟"],[2735553,"جوان‌گرایی سیاست اصلی ماست؛ تا پایان فصل با همین نفرات بازی می کنیم"],[2735550,"دیدار احساسی نادال و فدرر؛ پیام ویژه ماتادور به رقیب قدیمی"],[2735404,"حسن یزدانی قصد حضور در لیگ کشتی هند را ندارد"],[2735355,"دو ایستگاه سخت پایانی برای بسکتبال ایران در مسیر جام جهانی"],[2735282,"حسن یزدانی گران‌ترین کشتی‌گیر خارجی مزایده لیگ هند شد"],[2735209,"ماهاراشترا، برنده مزایده روی حسن یزدانی؛ کاپیتان ایران به لیگ هند رفت"],[2735177,"عطایی درباره تیم ملی والیبال ایران: با آقای پیاتزا دستاوردی نداشتیم"],[2735159,"گزارش فیبا از درخشش محمد امینی در جریان برد بسکتبال ایران مقابل فیلیپین"],[2735149,"ونسا برایانت: لبران جیمز به مراسم یادبود کوبی دعوت شده بود، اما خودش تصمیم گرفت نیاید!"],[2735139,"حسن یزدانی احتمالا پیشنهاد لیگ کشتی هند را رد می‌کند"],[2735132,"چهار تیم آسیایی جایگاه خود را در جام جهانی بسکتبال 2027 تثبیت کردند؛ وضعیت ایران چگونه است؟"],[2735117,"ناکامی آلکاراس و هم‌وطنان در دیویس کاپ؛ ایتالیا بدون سینر قهرمان شد"],[2735030,"صعود دو پله‌ای تیم ملی بسکتبال ایران با شکست فیلیپین"],[2735025,"واکنش سرمربی فیلیپین به بازی با ایران:‌ این شکست بسیار سخت بود"],[2735023,"مانولوپولوس پس از برد بسکتبال ایران مقابل فیلیپین: کار صعود به جام جهانی تمام نشده است"],[2735012,"ایران 85-72 فیلیپین؛ کامبک دیدنی در کوارتر چهارم امیدها را زنده کرد"],[2734960,"ادعای رسانه‌های هندی: حسن یزدانی در لیگ کشتی هند کشتی می‌گیرد"],[2734851,"استقلال در فینال کشتی برگ برنده رو می‌کند"]]],["طرفداری پلاس",[[2723134,"بررسی پروفایل یان دیومانده خرید جدید رئال مادرید؛ سانچو یا بلینگام؟"],[2708429,"مستر بیست | شکار قهرمانان در بازی گرگم به هوای ۵۰۰ هزار دلاری؛ فینال بزرگ در استادیوم ۱۶۰ هزار نفری!"],[2709588,"معرفی پنج انیمه شبیه به فوتبالیست‌ها که نباید از دست داد"],[2708422,"مستر بیست | ماراتن بقا در دایره‌ قرمز؛ یک تکه چمن کوچک، مرز میان فقر و ثروت!"],[2709563,"نبوغ واقعی؛ چرا وین رونی فقط یک گلزن نبود؟"],[2709585,"بهترین فیلم‌هایی که در مورد جنگ ساخته شده‌اند"],[2709581,"۷۸٪ خودکشی‌ها مربوط به مردان‌ است؛ مقصر کیست؟"],[2708994,"آشنایی با یکی از اصطلاحات جالب فوتبال؛ نیم‌فضا چیست و چطور مسی یا دی بروین از آن استفاده می‌کنند؟"],[2709366,"هوش مصنوعی با چنان سرعتی در حال رشد است که نمی‌دانیم سرانجامش به کجا خواهد رسید"],[2709017,"روایت یک انقلاب بزرگ در دل سال‌های سیاه؛ روزگاری که فوتبال زنان در دنیا ممنوع بود!"],[2708731,"فاصله واقعی بین یک آماتور و بسکتبالیست NBA چقدر است؟"],[2708764,"۱۰ فیلم حال‌خوب‌کن که حتماً باید ببینید"],[2708788,"چگونه آمریکا به مهم‌ترین بازیگر در مناسبات جهانی تبدیل شد؟"],[2708763,"معرفی محبوب‌ترین انیمه‌های تاریخ؛ چهار اثر شاهکار بالاتر از Attack on Titan"],[2708762,"معرفی، نقد و بررسی فیلم «گاو» / کاری از انجمن فیلم طرفداری"],[2708730,"داستان بقا در دل جنگ؛ فوتبال در جنگ جهانی دوم چگونه زنده ماند؟"],[2708677,"ایدئولوژی به زبان ساده؛ آشنایی با ایسم‌ها (کمونیسم، فاشیسم، سوسیالیسم و...)"],[2708375,"مایکل جردن چه جایگاهی در NBA کنونی می‌داشت؟ آیا هنوز بهترین بود؟"],[2707762,"مریم حیدرزاده: علی دایی، پرسپولیس را به دنیا معرفی کرد؛ همه ایران پرسپولیسی هستند مگر اینکه خلافش ثابت شود!"],[2708256,"گذار به دموکراسی؛ چگونه اسپانیا با سقوط دیکتاتوری فرانکو دوباره به نظام پادشاهی برگشت؟"],[2708101,"نگاهی به تمام تقابل‌های لیونل مسی و کریستیانو رونالدو؛ نبوغ مسی یا ذهنیت برنده‌ی رونالدو؟"],[2708364,"معمار نامرئی لیگ برتر انگلیس؛ چرا لیورپول، فلوریان ویرتس را خرید؟"],[2708083,"وقتی آتش جنگ آمریکا و ژاپن، زندگی را بلعید؛ تحلیل انیمه مدفن کرم‌های شب‌تاب"],[2708074,"آیا سریال Dune: Prophecy ارزش تماشا کردن دارد؟"],[2707832,"معرفی فیلم One Life؛ اسکار شیندلر اما بریتانیایی"]]],["مطالب کاربران",[[2737937,"چلسی به دنبال شکار مدافع آینده‌دار کومو؛ رئال مادرید مانع بزرگ آبی‌ها"],[2737927,"دانلود آهنگ آرین هاشمی به نام چهل سالگی"],[2737920,"دانلود آهنگ زهیر علیزاده به نام بمب"],[2737909,"تا به حال با قوطی نوشابه فوتبال بازی کرده‌اید؟"],[2737911,"انکودر چیست و چه کاربردی دارد؟"],[2737910,"خرید رول حرارتی برای روز مسابقه و برآورد مصرف صندوق بوفه"],[2737890,"ای بابا پس کی اوکی میشه طرفداری😣"],[2737885,"دانلود آهنگ جدید کوروش و آیسم به نام ستاره با بهترین کیفیت ۳۲۰"],[2737882,"دانلود آهنگ جدید سپهر خلسه و بهزاد لیتو به نام دلخوری با بهترین کیفیت ۳۲۰"],[2737874,"بازیکن فجر سپاسی یادگار رستمی⛹️⚽"],[2737862,"دوشنبه به وقت نود،⚽📺 موضوع فحاشی جنسی رکیک به شجاع خلیل،🤯"],[2737856,"شبکه‌های پخش زنده هال سیتی - تاتنهام 23:30"],[2737847,"شبکه‌های پخش زنده یوونتوس - مونزا 23:15"],[2737846,"دانلود آهنگ فرزاد شادکام به نام چشمات"],[2737845,"لایو ۳۶۰ با عادل فردوسی‌پور👈💻هم اکنون روی آنتن"],[2737844,"دانلود آهنگ محمود عاشورزاده به نام دلواپسی"],[2737838,"دانلود آهنگ سعید رهنمافر به نام صبوری"],[2737831,"دانلود آهنگ مهدی شمس به نام زندگی"],[2737830,"رپ دیس به تجربیه اوس دانیال و امیریو-ترک اول"],[2737797,"دانلود آهنگ امیر دلان به نام شب آرزوها"],[2737796,"دانلود آهنگ جدید مهدی شمس به نام زندگی | عاشقانه ای زیبا"],[2737792,"دانلود آهنگ بنیامین بهادری به نام من دیوونه"],[2737781,"دانلود آهنگ هاکان عابد به نام لعنتی"],[2737780,"شعری از بنده (معنای ناپیدا)"]]]];
 
-        <div className="td-pad td-copy">
-          {articleBlocks.map(([Tag,value],index)=>
-            <Tag key={index}>{index === 0 ? <strong>{value}</strong> : value}</Tag>)}
-          <a href={lead.url}>خبر اصلی و دیدگاه‌ها در طرفداری</a>
-        </div>
-      </article> : <section>
+function HeadlinePanel({index}) {
+ const [choice,choose]=useState(index);
+ const [name]=newsPanels[index];
+ const [,rows]=newsPanels[choice];
+ return <section className="stream">
+   <h2>{name}{index===0&&<select aria-label="فیلتر آخرین اخبار" value={choice} onChange={e=>choose(Number(e.target.value))}>
+     {newsPanels.slice(0,5).map(([label],i)=><option value={i} key={label}>{i?label:"همه"}</option>)}
+   </select>}</h2>
+   <div className="stream-body" key={choice}>{rows.map(([id,text])=>
+     <a key={id} href={id===2737905?"?page=news":"https://www.tarafdari.com/node/"+id}>{text}</a>)}</div>
+   <a className="stream-foot" href={index===5?"?page=users":"?page=archive"}>مشاهده مطالب بیشتر</a>
+ </section>;
+}
+function AdSpace({type}){
+ return <div className={"ad-space "+type} aria-label="جایگاه نمایشی تبلیغات"><span>تبلیغات</span></div>
+}
+const sampleReplies=[
+ "به نظرم سبک بازی یامال با رونالدو فرق می‌کنه. بیشتر از گل‌زنی به ساختن موقعیت علاقه داره.",
+ "برای مقایسه هنوز زوده، بذاریم مسیر خودش رو بره.",
+ "بهترین ویژگی یامال اینه که توی فضاهای بسته تصمیم‌های خوبی می‌گیره.",
+ "پاس‌هایی که از سمت راست می‌ده رو خیلی دوست دارم.",
+ "برای توپ طلا عملکرد کل فصل مهمه.",
+ "فکر می‌کنم مقایسهٔ بازیکن‌های دو نسل کار راحتی نیست.",
+ "به نظرم ثباتش تو چند فصل آینده تعیین‌کننده‌ست.",
+ "بازی بعدی بارسا خیلی دیدنی می‌شه."
+];
+function Discussion(){
+ const [posts,setPosts]=useState(sampleReplies.map((text,i)=>({text,name:"هوادار "+(i+1).toLocaleString("fa-IR"),id:i})));
+ const [draft,setDraft]=useState(""),[reply,setReply]=useState(null);
+ const input=useRef(null);
+ return <section id="comments" className="stream discussion">
+   <h2>دیدگاه‌ها <small>پیش‌نمایش محلی</small></h2>
+   <form onSubmit={e=>{e.preventDefault();if(!draft.trim())return;
+     setPosts(prev=>[{text:draft.trim(),name:"شما",reply,id:prev.length},...prev]);setDraft("");setReply(null)}}>
+     {reply&&<button type="button" onClick={()=>setReply(null)}>پاسخ به {reply} ×</button>}
+     <textarea aria-label="دیدگاه شما" maxLength={1024} value={draft} onChange={e=>setDraft(e.target.value)} ref={input}/>
+     <div><span dir="ltr">{draft.length} / 1024</span><button disabled={!draft.trim()}>ارسال</button></div>
+   </form>
+   <div aria-live="polite">{posts.map(post=><div key={post.id} className="comment">
+     <header><b>{post.name}</b><small>{post.name==="شما"?"همین حالا":"۲۴ آذر ۱۴۰۵"}</small></header>
+     <p>{post.reply&&<b>در پاسخ به {post.reply} — </b>}{post.text}</p>
+     <button onClick={()=>{setReply(post.name);input.current?.focus()}}>پاسخ دادن</button>
+   </div>)}</div>
+ </section>
+}
+
+const topics=[["دسته‌بندی",[["اخبار خارجی",995],["اسپانیا",1002],["لالیگا",1003],["بارسلونا",1012],["رئال مادرید",1013]]],["برچسب‌ها",[["کریستیانو رونالدو",2096],["لامین یامال",222139]]]];
+function EditorialPreview({page}){
+ const [lead,...others]=headlines;
+ if(page==="home")return <div className="td-preview front-layout" dir="rtl">
+   <section>
         <Feature/>
         <div className="td-grid">{others.slice(0,7).map(s=>
           <a key={s.url} className="td-card" href={s.url}>
             <img onError={imageFallback} loading="lazy" src={s.image} alt=""/><strong>{s.title}</strong>
           </a>)}</div>
-      </section>}
-      <aside className="td-card td-list td-pad"><h2>آخرین اخبار</h2>
-        {others.map(s=><a href={s.url} key={s.url}>{s.title}</a>)}
-      </aside>
-    </div>
-  </div>;
-}
+      </section>
+   {[0,1,2].map(i=><HeadlinePanel key={i} index={i}/>)}
+   <AdSpace type="tall"/>
+   {[3,4,5].map(i=><HeadlinePanel key={i} index={i}/>)}
+ </div>;
+ return <div dir="rtl" className="td-preview"><div className="td-columns">
+   <div>
+     <article className="td-card">
+        <div className="td-pad">
+          <a href="?page=home">صفحه اصلی</a> / اخبار خارجی
+          <img onError={imageFallback} src={lead.image} alt=""/><h1>{lead.title}</h1>
+          <div className="byline"><span>۳۰۹ بازدید</span><time>سه‌شنبه ۲۴ آذر ۱۴۰۵ - ۰۱:۵۲</time><a href="#comments">دیدگاه (۸)</a></div>
+          <div className="author-row"><span>مصطفی پرتو</span><a href={lead.url}>خبر اصلی در طرفداری</a></div>
+          <div className="news-lead">{articleBlocks[0][1]}</div>
+          <AdSpace type="in-story"/>
+        </div>
 
+        <div className="td-pad td-copy">
+          {articleBlocks.slice(1).map(([Tag,value],index)=>
+            <Tag key={index}>{value}</Tag>)}
+
+        </div>
+      </article>
+     {topics.map(([title,group])=><section className="tagline" key={title}><b>{title}</b><div>{group.map(([name,id])=><a key={id} href={id===1012?"?page=team":id===222139?"?page=player":"https://www.tarafdari.com/static/page/taxonomy/"+id}>{name}</a>)}</div></section>)}
+     <AdSpace type="inline-ad"/>
+     <Discussion/>
+   </div>
+   <aside className="news-side"><AdSpace type="banner"/><HeadlinePanel index={0}/><HeadlinePanel index={5}/><section className="stream"><h2>وبگردی</h2><AdSpace type="web"/></section></aside>
+ </div></div>
+}
 const headlines = [
   {
     "title": "مندس: یامال، کریستیانو رونالدوی نسل جدید است",

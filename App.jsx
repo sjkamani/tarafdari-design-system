@@ -93,7 +93,7 @@ const editorialCSS = `
 .td-preview input,.td-preview button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--paper);color:var(--ink);margin:8px 0;box-sizing:border-box}
 .td-preview input{width:100%;display:block}
 .td-preview button{cursor:pointer;margin-inline-end:6px;font-size:14px}
-.td-preview button[aria-pressed=true],.td-preview button:hover{background:#1458b0;color:white}
+.td-preview button[aria-pressed=true],.td-preview button:hover{background:#c05800;color:white}
 .td-auth{max-width:420px;margin:30px auto}
 .td-auth label{display:block;margin-top:16px}
 @media(max-width:480px){.td-preview .td-row{font-size:13px;gap:9px}.td-preview .td-row img{aspect-ratio:1}.td-nav{font-size:13px}}
@@ -219,10 +219,85 @@ const editorialCSS = `
 .access .td-auth button{display:block;width:100%;height:48px;color:white;background:#c05800;border:0;margin:24px 0;font-weight:500}
 .access .terms{font-size:12px;line-height:18px;color:var(--muted)}
 @media(max-width:767px){[data-page=auth] .td-preview{padding-top:72px}}
+
+.kit-top,.kit-type,.kit-links{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kit-top h1{font-size:21px}
+.kit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.kit-grid h2{margin-top:0;font-size:16px}
+.kit-colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:13px}
+.kit-colors i{display:block;height:50px;border:1px solid var(--border);border-radius:8px}
+.kit code{display:block;font:12px monospace;color:var(--muted)}
+.kit-type{padding:5px 0}
+.kit button:disabled{opacity:.5;pointer-events:none}
+.kit .icon-btn{display:grid;place-items:center;padding:0;width:40px;height:40px}
+.kit-links{font-size:13px;margin-top:16px}
+.kit .match-card{--accent:#b65d00}
+.dark .kit .match-card{--accent:#ff9b38}
+.td-preview.topic .td-items{display:block}
+.topic .td-row:not(:first-child){border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:16px;line-height:24px;min-height:129px}
+.topic .td-row:nth-child(2){margin-top:16px;border-radius:12px 12px 0 0}
+.topic .td-row:first-child{font-size:20px;line-height:28px;gap:0}
+.topic .td-row small{margin-top:14px;line-height:20px}
+[data-page=news] .td-copy p{font-size:15px;line-height:30px}
+[data-page=news] .td-copy p:first-child{font-size:16px;line-height:24px}
+[data-page=news] .td-copy h2{font-size:28px;line-height:2;font-weight:700}
+[data-page=news] .td-copy blockquote{font-size:16px;line-height:32px}
+[data-page=archive] .td-row{line-height:20px}
+[data-page=home] .td-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory}
+[data-page=home] .td-grid a{flex:0 0 145px;scroll-snap-align:start}
+[data-page=home] .td-grid strong{font-size:12px;line-height:20px;padding:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.live-main .member{padding-top:12px}
+.member-banner{height:256px;background:linear-gradient(120deg,#323b4c,#1c2330);border-radius:8px}
+.member-bar{display:flex;align-items:center;gap:18px;height:56px;font-size:14px}
+.member-bar h1{font-size:16px;margin:0}
+.member-bar button{padding:4px 10px}
+.member-bar [aria-current]{color:var(--accent);border-bottom:2px solid}
+.member-grid{display:grid;grid-template-columns:303px minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+.member h3,.member summary{font-size:16px;font-weight:700;padding:12px 16px;line-height:32px;cursor:pointer}
+.member aside>*{margin-bottom:12px}
+.member dl{display:grid;grid-template-columns:auto auto;gap:10px;padding:20px 16px;font-size:14px;line-height:24px}
+.member dd{text-align:left}
+.member .td-list a{padding:12px 16px;display:block;font-size:14px;border-top:1px solid var(--line)}
+.member .td-row{padding:8px 16px;align-items:start;font-size:14px}
+.member .td-row img{width:140px;height:100px;border-radius:8px}
+.member .td-row span{padding-top:8px}
+@media(max-width:767px){
+ .kit-grid,.member-grid{display:block}
+ .kit-grid section{margin-bottom:12px}
+ .kit code{font-size:10px}
+ .member-bar{gap:10px;overflow:auto;white-space:nowrap}
+ .member-bar button{font-size:12px}
+ .member .td-row img{width:100%;height:208px}
+ .member .td-row{padding:8px}
+ .member .td-row span{display:block}
+ .topic .td-row:not(:first-child){font-size:14px;min-height:112px}
+ .topic .td-row:first-child{font-size:18px}
+ [data-page=news] .td-copy h2{font-size:21px;line-height:1.75}
+}
+
+[data-page=users] .td-columns>section{padding:0;border:none;background:none}
+.user-card{padding:12px 16px;margin-bottom:16px}
+.user-card>div{display:flex;align-items:center;gap:14px;font-size:14px}
+.user-card button{padding:3px 8px}
+.user-card strong{display:block;font-size:18px;line-height:28px;margin:12px 0}
+.user-card img{border-radius:8px;aspect-ratio:4/3}
+@media(min-width:1000px){[data-page=users] .td-columns{grid-template-columns: minmax(0,576px) 300px;justify-content:center}}
+@media(max-width:767px){
+ [data-page=music] .member-grid{display:flex;flex-direction:column-reverse;align-items:stretch}
+ [data-page=music] .member-grid>section{margin-top:24px}
+ [data-page=profile] .member-grid{margin-top:116px}
+ [data-page=home] .td-grid{display:none}
+ .topic .td-row:first-child{font-size:20px;line-height:28px}
+ .topic .td-row:not(:first-child){font-size:16px;line-height:24px}
+}
+.chip-line{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding-block:2px}
+.td-preview .chip-line button{flex:none;padding:7px 12px;line-height:20px;border-radius:99px;margin:0 0 4px;font-weight:500}
+.td-preview .chip-line button[aria-pressed=false]:not(:hover){background:var(--page);border-color:transparent}
+@media(max-width:767px){.topic .chip-line{margin-bottom:10px}}
 `;
 
 
-const sections = {home:"خانه",news:"صفحه خبر",live:"نتایج زنده",archive:"آرشیو اخبار",team:"بارسلونا",player:"لامین یامال",users:"کاربران",profile:"پروفایل",video:"ویدئو",music:"موسیقی",search:"جست‌وجو",auth:"ورود"};
+const sections = {home:"خانه",news:"صفحه خبر",live:"نتایج زنده",archive:"آرشیو اخبار",team:"بارسلونا",player:"لامین یامال",users:"کاربران",profile:"پروفایل",video:"ویدئو",music:"موسیقی",search:"جست‌وجو",auth:"ورود",gallery:"گالری اجزا"};
 // Public samples captured Dec 15, 2026. Media and full posts open on Tarafdari.
 const feeds = {
   "archive": [
@@ -271,126 +346,150 @@ const feeds = {
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/09/23/eae6a395-8c2e-4ce8-bfad-1474d1cfbb7f.webp",
       "title": "عبور بارسلونا از مرز یک میلیارد یورو؛ چرا این باشگاه همچنان زیان‌ده است؟",
-      "url": "https://www.tarafdari.com/node/2728361"
+      "url": "https://www.tarafdari.com/node/2728361",
+      "meta": "واحد غیر مرکزی خبر · 3 ماه پیش · ۲٬۱۵۶ بازدید · ۲۶ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/09/23/7b9280e2-1cda-4e5c-91c8-6a46c8f61503.webp",
       "title": "یامال: سه قهرمانی پیاپی اروپا و شش توپ طلا می‌خواهم؛ نمی‌خواهم از مسی و پله بهتر شوم",
-      "url": "https://www.tarafdari.com/node/2728330"
+      "url": "https://www.tarafdari.com/node/2728330",
+      "meta": "امیررضا حجت‌پور · 3 ماه پیش · ۲٬۶۱۳ بازدید · ۳۴ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/08/12/4b800c2f-cbe7-4976-93cd-33bb13f861d7.webp",
       "title": "برترین گل‌های سوپرکاپ اروپا با هنرنمایی لیونل مسی، کریستیانو رونالدو، فرانک ریبری و مارکو آسنسیو",
-      "url": "https://www.tarafdari.com/node/2723707"
+      "url": "https://www.tarafdari.com/node/2723707",
+      "meta": "مصطفی وسیع سری · 4 ماه پیش · ۱٬۴۴۵ بازدید · ۲ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/08/04/3fadf86c-5ebe-4d94-afe3-6abe95f4dc4d.webp",
       "title": "با درخشش مسی، رونالدینیو و یامال؛ برترین گل‌های تاریخ بارسلونا در لیگ قهرمانان اروپا به انتخاب وبسایت یوفا",
-      "url": "https://www.tarafdari.com/node/2722843"
+      "url": "https://www.tarafdari.com/node/2722843",
+      "meta": "مصطفی وسیع سری · 4 ماه پیش · ۱٬۶۴۸ بازدید · ۰ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/08/04/5f955308-50dc-43f5-8b86-911c6c5394bc.webp",
       "title": "شرط تورس برای ماندن/ فران تورس: بارسلونا باید نشان دهد که عاشق من است!",
-      "url": "https://www.tarafdari.com/node/2722748"
+      "url": "https://www.tarafdari.com/node/2722748",
+      "meta": "مجتبی لامع · 4 ماه پیش · ۱٬۵۳۱ بازدید · ۰ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/08/04/10c4f057-d196-44db-a87d-3a355d1ed9ee.webp",
       "title": "تیری آنری: بارسلونا، موناکو یا آرسنال؟ تیم اول، دوم و سوم من آرسنال است!",
-      "url": "https://www.tarafdari.com/node/2722749"
+      "url": "https://www.tarafdari.com/node/2722749",
+      "meta": "مجتبی لامع · 4 ماه پیش · ۱٬۹۳۱ بازدید · ۲ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/08/02/7c265161-c61c-4e66-ac40-fecf75353717.webp",
       "title": "مسی: خدا به من استعداد داده اما برای هدفم فداکاری‌های زیادی کردم!",
-      "url": "https://www.tarafdari.com/node/2722636"
+      "url": "https://www.tarafdari.com/node/2722636",
+      "meta": "مجتبی لامع · 4 ماه پیش · ۲٬۱۲۸ بازدید · ۴ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/07/29/3a2733cd-e8fe-4025-bb71-ba8f35615b09.webp",
       "title": "تاتنهام علاقه‌ای به ژول کونده ندارد",
-      "url": "https://www.tarafdari.com/node/2722115"
+      "url": "https://www.tarafdari.com/node/2722115",
+      "meta": "AliAghaAhmadi · 4 ماه پیش · ۱٬۵۸۱ بازدید · ۱ دیدگاه"
     }
   ],
   "player": [
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/15/9028f858-80d2-4215-a498-8db02ca500a5.webp",
       "title": "مندس: یامال، کریستیانو رونالدوی نسل جدید است",
-      "url": "https://www.tarafdari.com/node/2737905"
+      "url": "https://www.tarafdari.com/node/2737905",
+      "meta": "مصطفی پرتو · 12 ساعت پیش · ۴۳۳ بازدید · ۸ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/15/53d0a451-b2e5-4b96-95ec-11a76b38a17d.webp",
       "title": "مندس: لامین یامال تنها به یک دلیل برنده توپ طلا نشد",
-      "url": "https://www.tarafdari.com/node/2737894"
+      "url": "https://www.tarafdari.com/node/2737894",
+      "meta": "مصطفی پرتو · 12 ساعت پیش · ۲۷۷ بازدید · ۱ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/60068599-6a0b-46cd-a2b1-602e72c611b4.webp",
       "title": "لاپورتا: بارسلونا پیشنهاد ۲۵۰ میلیون یورویی پاری‌ سن‌ ژرمن برای یامال را رد کرد",
-      "url": "https://www.tarafdari.com/node/2737842"
+      "url": "https://www.tarafdari.com/node/2737842",
+      "meta": "مصطفی پرتو · 16 ساعت پیش · ۴۷۵ بازدید · ۱۴ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/13/eb9ec9f2-e112-4019-9636-b41b311dd8f4.webp",
       "title": "یامال: در جام جهانی بدنم در شرایطی نبود که بتوانم با صد درصد توان بازی کنم",
-      "url": "https://www.tarafdari.com/node/2737582"
+      "url": "https://www.tarafdari.com/node/2737582",
+      "meta": "امین یزدان‌پناه · 2 روز پیش · ۲۷۳ بازدید · ۲ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/12/3c3ad6a7-c1bb-42d2-b2b2-9d1ee773a3c4.webp",
       "title": "کانتونا: یامال می‌تواند بهترین بازیکن تاریخ فوتبال شود",
-      "url": "https://www.tarafdari.com/node/2737400"
+      "url": "https://www.tarafdari.com/node/2737400",
+      "meta": "مصطفی پرتو · 3 روز پیش · ۵۰۷ بازدید · ۴۱ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/09/30c72c21-6b88-4b59-a1d2-676f8f09b17e.webp",
       "title": "فیگو: یامال و دیومانده می‌توانند جای مسی و رونالدو را بگیرند",
-      "url": "https://www.tarafdari.com/node/2737004"
+      "url": "https://www.tarafdari.com/node/2737004",
+      "meta": "یگانه نظری · 6 روز پیش · ۴۳۳ بازدید · ۹ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/09/f9b3559f-0627-4a33-ae2f-14cec6a3376d.webp",
       "title": "سلاح جادویی فلیک؛ دوناروما چگونه جای خالی یامال را برای بارسلونا پر کرد؟",
-      "url": "https://www.tarafdari.com/node/2736889"
+      "url": "https://www.tarafdari.com/node/2736889",
+      "meta": "مصطفی پرتو · 6 روز پیش · ۶۹۱ بازدید · ۱۸ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/08/c54a3848-4d5a-430f-b96d-bf60f478075e.webp",
       "title": "مربی بدنساز اسپانیایی: آسیب بعدی یامال رباط صلیبی خواهد بود؛ او را بفروشید!",
-      "url": "https://www.tarafdari.com/node/2736765"
+      "url": "https://www.tarafdari.com/node/2736765",
+      "meta": "یگانه نظری · 7 روز پیش · ۲٬۴۱۶ بازدید · ۲۶ دیدگاه"
     }
   ],
   "video": [
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/10/f90b852e-142a-46e6-b645-540f0ad4a7b5.webp",
       "title": "گابریل ماگالاش سخت‌ترین رقیب خود در لیگ برتر را مشخص کرد",
-      "url": "https://www.tarafdari.com/node/2737058"
+      "url": "https://www.tarafdari.com/node/2737058",
+      "meta": "یگانه نظری · 6 روز پیش · ۲۴۳ بازدید · ۰ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/11/07/9d309546-aecf-40e8-b1a3-b4ce302424e9.webp",
       "title": "لواندوفسکی: بعد از بارسلونا نمی‌توانستم خودم را در هیچ تیم دیگری در اروپا تصور کنم",
-      "url": "https://www.tarafdari.com/node/2732416"
+      "url": "https://www.tarafdari.com/node/2732416",
+      "meta": "یگانه نظری · یک ماه پیش · ۷۱۹ بازدید · ۶ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/10/23/b892b4e1-a5f1-43a5-8765-5f9858b55ffc.webp",
       "title": "کل کل دیومانده و گولر پس از پایان دیدار مقابل لایپزیش رسانه‌ای شد!",
-      "url": "https://www.tarafdari.com/node/2731253"
+      "url": "https://www.tarafdari.com/node/2731253",
+      "meta": "مجتبی لامع · 2 ماه پیش · ۱٬۴۴۷ بازدید · ۲ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/10/23/24109189-6670-434b-9a52-c8a13005c226.webp",
       "title": "خلاصه بازی بورنموث 3-0 میلان (لیگ اروپا)",
-      "url": "https://www.tarafdari.com/node/2731231"
+      "url": "https://www.tarafdari.com/node/2731231",
+      "meta": "مجتبی لامع · 2 ماه پیش · ۲۷۲ بازدید · ۰ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/10/23/dbaa9873-535f-4579-b4ee-791c6b5fcc3a.webp",
       "title": "خلاصه بازی یوونتوس 2-2 رن (لیگ اروپا)",
-      "url": "https://www.tarafdari.com/node/2731221"
+      "url": "https://www.tarafdari.com/node/2731221",
+      "meta": "مجتبی لامع · 2 ماه پیش · ۲۸۱ بازدید · ۱ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/10/22/63994d02-f9fc-4ddf-8a8e-8371d2bd7a25.webp",
       "title": "خلاصه بازی تراکتور 3-0 صنعت نفت آبادان (لیگ برتر ایران)",
-      "url": "https://www.tarafdari.com/node/2731216"
+      "url": "https://www.tarafdari.com/node/2731216",
+      "meta": "امیرحسین کاظمی · 2 ماه پیش · ۱۶۴ بازدید · ۰ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/10/22/5786de72-b1ec-43a7-a04a-be8209e22027.webp",
       "title": "خلاصه بازی بایرن مونیخ 2-2 آرسنال (لیگ قهرمانان اروپا)",
-      "url": "https://www.tarafdari.com/node/2731137"
+      "url": "https://www.tarafdari.com/node/2731137",
+      "meta": "مجتبی لامع · 2 ماه پیش · ۵۴۳ بازدید · ۰ دیدگاه"
     },
     {
       "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/10/22/07a38535-a06d-47ff-8f96-bf83e346a902.webp",
       "title": "خلاصه بازی اینتر 1-0 شاختار دونتسک (لیگ قهرمانان اروپا)",
-      "url": "https://www.tarafdari.com/node/2731139"
+      "url": "https://www.tarafdari.com/node/2731139",
+      "meta": "امیرحسین کاظمی · 2 ماه پیش · ۱۷۱ بازدید · ۰ دیدگاه"
     }
   ],
   "users": [
@@ -426,47 +525,47 @@ const feeds = {
     }
   ],
   "music": [
-  {
-    "url": "https://www.tarafdari.com/node/2737927",
-    "title": "دانلود آهنگ آرین هاشمی به نام چهل سالگی",
-    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/15/0a0a1d1c-0d14-4899-8ca0-d301534d8fa8.webp"
-  },
-  {
-    "url": "https://www.tarafdari.com/node/2737920",
-    "title": "دانلود آهنگ زهیر علیزاده به نام بمب",
-    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/15/9899cf20-c33a-48fe-a2cd-3c96a0274c57.webp"
-  },
-  {
-    "url": "https://www.tarafdari.com/node/2737846",
-    "title": "دانلود آهنگ فرزاد شادکام به نام چشمات",
-    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/76202f9f-d88c-4222-b6cc-3bd854ad0bfb.webp"
-  },
-  {
-    "url": "https://www.tarafdari.com/node/2737844",
-    "title": "دانلود آهنگ محمود عاشورزاده به نام دلواپسی",
-    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/25211158-e28e-485f-a2ed-89a38b4ec8ff.webp"
-  },
-  {
-    "url": "https://www.tarafdari.com/node/2737838",
-    "title": "دانلود آهنگ سعید رهنمافر به نام صبوری",
-    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/2e3676c0-cee6-42a1-9a03-451c3c747ab8.webp"
-  },
-  {
-    "url": "https://www.tarafdari.com/node/2737831",
-    "title": "دانلود آهنگ مهدی شمس به نام زندگی",
-    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/23bf30bd-08cc-4234-a988-6b8253fb6c6a.webp"
-  },
-  {
-    "url": "https://www.tarafdari.com/node/2737797",
-    "title": "دانلود آهنگ امیر دلان به نام شب آرزوها",
-    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/db4f9404-23a2-453b-89b8-86b9383e44e7.webp"
-  },
-  {
-    "url": "https://www.tarafdari.com/node/2737792",
-    "title": "دانلود آهنگ بنیامین بهادری به نام من دیوونه",
-    "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/ee6552a8-9d52-450c-925e-83bf3c6b0350.webp"
-  }
-]
+    {
+      "url": "https://www.tarafdari.com/node/2737927",
+      "title": "دانلود آهنگ آرین هاشمی به نام چهل سالگی",
+      "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/15/0a0a1d1c-0d14-4899-8ca0-d301534d8fa8.webp"
+    },
+    {
+      "url": "https://www.tarafdari.com/node/2737920",
+      "title": "دانلود آهنگ زهیر علیزاده به نام بمب",
+      "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/15/9899cf20-c33a-48fe-a2cd-3c96a0274c57.webp"
+    },
+    {
+      "url": "https://www.tarafdari.com/node/2737846",
+      "title": "دانلود آهنگ فرزاد شادکام به نام چشمات",
+      "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/76202f9f-d88c-4222-b6cc-3bd854ad0bfb.webp"
+    },
+    {
+      "url": "https://www.tarafdari.com/node/2737844",
+      "title": "دانلود آهنگ محمود عاشورزاده به نام دلواپسی",
+      "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/25211158-e28e-485f-a2ed-89a38b4ec8ff.webp"
+    },
+    {
+      "url": "https://www.tarafdari.com/node/2737838",
+      "title": "دانلود آهنگ سعید رهنمافر به نام صبوری",
+      "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/2e3676c0-cee6-42a1-9a03-451c3c747ab8.webp"
+    },
+    {
+      "url": "https://www.tarafdari.com/node/2737831",
+      "title": "دانلود آهنگ مهدی شمس به نام زندگی",
+      "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/23bf30bd-08cc-4234-a988-6b8253fb6c6a.webp"
+    },
+    {
+      "url": "https://www.tarafdari.com/node/2737797",
+      "title": "دانلود آهنگ امیر دلان به نام شب آرزوها",
+      "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/db4f9404-23a2-453b-89b8-86b9383e44e7.webp"
+    },
+    {
+      "url": "https://www.tarafdari.com/node/2737792",
+      "title": "دانلود آهنگ بنیامین بهادری به نام من دیوونه",
+      "image": "https://cdn.tarafdari.com/tarafdari-production/public/uploads/2026/12/14/ee6552a8-9d52-450c-925e-83bf3c6b0350.webp"
+    }
+  ]
 };
 
 const normalize = s=>s.toLowerCase().replaceAll("ي","ی").replaceAll("ك","ک").replace(/[\s‌]+/g,"");
@@ -531,38 +630,111 @@ function Feature(){
     <div>{headlines.map((s,i)=><button key={s.url} aria-label={s.title} aria-pressed={i===index} onClick={()=>setIndex(i)}/>)}</div>
   </div>
 }
+
+function ContentRow({s,page}){
+  const local=s.url===headlines[0].url;
+  return <a className="td-row" href={local?"?page=news":s.url}>
+    {s.image?<img onError={imageFallback} src={s.image} loading="lazy" alt=""/>:<span aria-hidden="true">♫</span>}
+    <span><strong>{s.title}</strong><small>{s.meta || (local?"مطالعه خبر":page==="video"?"▶ تماشا در طرفداری":s.title.includes("آهنگ")?"♫ شنیدن در طرفداری":"مشاهده در طرفداری")}</small></span>
+  </a>;
+}
+function FilterChips({options,value,onChange}){
+  return options.map(f=><button type="button" key={f} aria-pressed={value===f} onClick={()=>onChange(f)}>{f}</button>);
+}
+function SearchField({value,onChange}){
+  return <input type="search" aria-label="جست‌وجو در مطالب" placeholder="جست‌وجو در مطالب…" value={value} onChange={e=>onChange(e.target.value)}/>;
+}
+function Gallery({dark,toggle}){
+  const [query,setQuery]=useState("");
+  const [kind,setKind]=useState("خبر");
+  const [follow,setFollow]=useState(false);
+  const [pos,setPos]=useState(0);
+  const matches=getFixtures(tehranDay(),tehranDay()).slice(0,3);
+  const results=(kind==="خبر"?headlines:kind==="ویدیو"?feeds.video:feeds.music).filter(s=>normalize(s.title).includes(normalize(query)));
+  const colors=[["صفحه","page"],["کارت","surface"],["متن","text"],["متن فرعی","muted"],["مرز","border"],["تأکید","accent"]];
+  return <div dir="rtl" className="td-preview kit">
+    <div className="kit-top"><h1 className="section-title">گالری اجزای طرفداری</h1>
+      <button onClick={toggle} aria-pressed={dark}>حالت تاریک</button></div>
+    <div className="kit-grid">
+      <section className="td-card td-pad"><h2>رنگ‌های رابط</h2>
+        <div className="kit-colors">{colors.map(([name,key])=><div key={key}><i style={{background:"var(--"+key+")"}}/>{name}<code dir="ltr">--{key}</code></div>)}</div>
+      </section>
+      <section className="td-card td-pad"><h2>تایپوگرافی · IRANSansX</h2>
+        {[[20,900],[18,800],[16,700],[14,500],[12,400]].map(([size,weight])=><div className="kit-type" key={size}><span style={{fontWeight:weight,fontSize:size}}>اخبار فوتبال ایران</span><code dir="ltr">{size}px / {weight}</code></div>)}
+      </section>
+      <section className="td-card td-pad"><h2>فیلتر، جست‌وجو و کارت محتوا</h2>
+        <FilterChips options={["خبر","ویدیو","موسیقی"]} value={kind} onChange={setKind}/>
+        <SearchField value={query} onChange={setQuery}/>
+        <div aria-live="polite">{results.length?results.slice(0,2).map(s=><ContentRow key={s.url} s={s} page={kind==="ویدیو"?"video":"news"}/>):<p>مطلبی پیدا نشد</p>}</div>
+      </section>
+      <section className="td-card td-pad"><h2>دکمه، آیکون و کارت بازی</h2>
+        <button aria-pressed={follow} onClick={()=>setFollow(!follow)}>{follow?"دنبال می‌کنید":"دنبال کردن"}</button>
+        <button disabled>غیرفعال</button>
+        <div className="kit-top"><button className="icon-btn" aria-label="بازی قبلی" onClick={()=>setPos((pos+2)%3)}><Arrow direction="right"/></button>
+          <span>وضعیت بازی</span>
+          <button className="icon-btn" aria-label="بازی بعدی" onClick={()=>setPos((pos+1)%3)}><Arrow direction="left"/></button></div>
+        <MatchCard match={matches[pos]} competition={competitions.find(c=>c.slug===matches[pos].competition).name}/>
+        <div className="kit-links"><a href="?page=auth">فرم ورود</a><a href="?demo=empty">وضعیت خالی</a><a href="?demo=error">خطا</a><a href="?demo=loading">بارگذاری</a></div>
+      </section>
+    </div>
+  </div>
+}
+
+function MemberPage({profile}){
+ const [follow,setFollow]=useState(false);
+ const [more,setMore]=useState(false);
+ return <div dir="rtl" className="td-preview member">
+   <div className="member-banner" style={{backgroundImage:"url(https://www.tarafdari.com/images/avatar/avatar-default-square.jpg),linear-gradient(120deg,#323b4c,#1c2330)",backgroundSize:"cover",backgroundPosition:"center"}}/>
+   <div className="member-bar"><h1>trackbaz</h1>
+     <button aria-pressed={follow} onClick={()=>setFollow(!follow)}>{follow?"دنبال می‌کنید":"دنبال کردن"}</button>
+     <a aria-current={profile?"page":undefined} href="?page=profile">پروفایل</a>
+     <a aria-current={!profile?"page":undefined} href="?page=music">موزیک</a>
+     <a href="#recent">آخرین مطالب</a>
+   </div>
+   <div className="member-grid">
+     <aside>
+       <section className="td-card"><h3>عملکرد در طرفداری</h3>
+         <dl><dt>امتیاز</dt><dd>۱۱٬۱۵۰</dd><dt>عضویت از</dt><dd>۱۶ روز قبل</dd><dt>آخرین حضور</dt><dd>۱۴ روز قبل</dd><dt>مجموع بازدید از مطالب</dt><dd>۵٬۱۲۱</dd></dl>
+       </section>
+       {["دنبال‌کنندگان","دنبال‌شده‌ها"].map(t=><details key={t} className="td-card"><summary>{t} · ۰</summary><p className="td-pad">فهرست خالی است</p></details>)}
+       <section id="recent" className="td-card td-list"><h3>آخرین مطالب</h3>{feeds.music.map(s=><a key={s.url} href={s.url}>{s.title}</a>)}</section>
+     </aside>
+     {!profile&&<section className="td-card">{feeds.music.slice(0,more?8:5).map(s=><ContentRow key={s.url} s={s} page="music"/>)}{!more&&<button onClick={()=>setMore(true)}>نمایش بیشتر</button>}</section>}
+   </div>
+ </div>
+}
+function UserPost({s}){
+ const [follow,setFollow]=useState(false);
+ const music=feeds.music.some(m=>m.url===s.url);
+ return <article className="td-card user-card"><div>{music?<a href="?page=profile">trackbaz</a>:<span>مطالب کاربران</span>}<button aria-pressed={follow} onClick={()=>setFollow(!follow)}>{follow?"دنبال می‌کنید":"دنبال کردن"}</button></div><a href={s.url}><strong>{s.title}</strong><img alt="" src={s.image} onError={imageFallback}/></a></article>
+}
 function Browse({page}){
   const [term,setTerm]=useState("");
   const [limit,setLimit]=useState(5);
   const [kind,setKind]=useState("همه");
-  const [following,setFollowing]=useState(false);
+
   const profile=page==="profile";
+  if(profile||page==="music")return <MemberPage profile={profile}/>;
   const category=["team","player","video"].includes(page);
-  const list=page==="search"?library:profile?feeds.music:feeds[page]||[];
+  const list=page==="search"?library:feeds[page]||[];
   const items=list.filter(s=>normalize(s.title).includes(normalize(term)) &&
-    (kind==="همه" || (kind==="ویدیو"?feeds.video.some(v=>v.url===s.url):kind==="موسیقی"?s.title.includes("آهنگ"):!s.title.includes("آهنگ")&&!feeds.video.some(v=>v.url===s.url))));
-  const filters=page==="search"?["همه","مطالب","ویدیو","موسیقی"]:page==="player"?["همه","خبر","ویدیو"]:[];
+    (kind==="همه" || (page==="player"?kind==="خبر":true) && (kind==="ویدیو"?feeds.video.some(v=>v.url===s.url):kind==="موسیقی"?s.title.includes("آهنگ"):!s.title.includes("آهنگ")&&!feeds.video.some(v=>v.url===s.url))));
+  const filters=page==="search"?["همه","مطالب","ویدیو","موسیقی"]:page==="player"?["همه","خبر","ویدیو","عکس","موسیقی کاربری","ویدیو کاربری","عکس کاربری","مقاله کاربری","سوال کاربری"]:[];
   return <div dir="rtl" className={"td-preview "+(category?"topic":"")}>
     
     {page==="auth"?<AccessPreview/>:<div className="td-columns">
       <section className="td-card td-pad">
         {category&&<div className="crumb"><a href="?page=home">صفحه اصلی</a> / {sections[page]}</div>}
-        {(profile||page==="music")&&<div className="td-cover"><strong>trackbaz</strong><a href="?page=profile">پروفایل</a><a href="?page=music">موزیک</a><a href="?page=video">ویدیو</a><a href="?page=profile">آخرین مطالب</a></div>}
-        <h1>{profile?"عملکرد در طرفداری":page==="archive"?"اخبار ورزشی":sections[page]}</h1>
+        <h1>{page==="archive"?"اخبار ورزشی":sections[page]}</h1>
         {page==="video"&&<p>دسته‌بندی</p>}
         {page==="team"&&<p>دسته‌بندی · <a href="?page=player">لامین یامال</a></p>}
         {page==="player"&&<p>برچسب · <a href="?page=team">بارسلونا</a></p>}
-        {profile&&<><button aria-pressed={following} onClick={()=>setFollowing(!following)}>{following?"دنبال می‌کنید":"دنبال کردن"}</button>
-          <p>۱۱٬۱۵۰ امتیاز · ۵٬۱۱۷ بازدید</p></>}
 
-        {page==="search"&&<input type="search" aria-label="جست‌وجو در مطالب" placeholder="جست‌وجو در مطالب…" value={term} onChange={e=>{setTerm(e.target.value);setLimit(5)}}/>}
-        {filters.map(f=><button key={f} aria-pressed={kind===f} onClick={()=>{setKind(f);setLimit(5)}}>{f}</button>)}
-        {profile&&<div className="td-stats"><p>عضویت از ۱۶ روز قبل</p><p>دنبال‌کنندگان ۰</p><p>دنبال‌شده‌ها ۰</p></div>}
+
+        {page==="search"&&<SearchField value={term} onChange={v=>{setTerm(v);setLimit(5)}}/>}
+        {filters.length>0&&<div className="chip-line"><FilterChips options={filters} value={kind} onChange={v=>{setKind(v);setLimit(5)}}/></div>}
         {(page==="search"||!items.length)&&<div aria-live="polite" className="td-meta">{items.length?items.length.toLocaleString("fa-IR")+" مطلب":"مطلبی در این نمونه پیدا نشد"}</div>}
-        {profile&&<h2>آخرین مطالب</h2>}<div className="td-items">{items.slice(0,limit).map(s=><a className="td-row" key={s.url} href={s.url===headlines[0].url?"?page=news":s.url}>
-          {s.image?<img onError={imageFallback} src={s.image} loading="lazy" alt=""/>:<span aria-hidden="true">♫</span>}
-          <span><strong>{s.title}</strong><small>{s.url===headlines[0].url?"مطالعه خبر":page==="video"?"▶ تماشا در طرفداری":s.title.includes("آهنگ")?"♫ شنیدن در طرفداری":"مشاهده در طرفداری"}</small></span>
-        </a>)}</div>
+<div className="td-items">{items.slice(0,limit).map(s=>page==="users"?<UserPost key={s.url} s={s}/>:<ContentRow key={s.url} s={s} page={page}/>)}</div>
         {limit<items.length&&<button onClick={()=>setLimit(n=>n+5)}>نمایش بیشتر</button>}
       </section>
       <aside className="td-card td-pad td-list"><h2>{page==="video"?"اخبار ورزشی":"آخرین ویدیوها"}</h2>
@@ -602,7 +774,7 @@ function EditorialPreview({page}) {
         </div>
       </article> : <section>
         <Feature/>
-        <div className="td-grid">{others.slice(0,4).map(s=>
+        <div className="td-grid">{others.slice(0,7).map(s=>
           <a key={s.url} className="td-card" href={s.url}>
             <img onError={imageFallback} loading="lazy" src={s.image} alt=""/><strong>{s.title}</strong>
           </a>)}</div>
@@ -756,7 +928,7 @@ export default function App() {
   return <>
     <style>{editorialCSS}</style>
     <main className="live-main" data-page={page||"live"}>
-      {["home","news"].includes(page) ? <EditorialPreview page={page}/> : page !== "live" && Object.hasOwn(sections,page) ? <Browse page={page}/> : <>
+      {page==="gallery"?<Gallery dark={dark} toggle={()=>setDark(d=>!d)}/>:["home","news"].includes(page) ? <EditorialPreview page={page}/> : page !== "live" && Object.hasOwn(sections,page) ? <Browse page={page}/> : <>
       <div className="live-content">
         
         <h1 className="section-title">نتایج زنده</h1>
